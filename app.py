@@ -195,10 +195,11 @@ with tab1:
         step=10,
         value=int(draft.get("tax_yen", auto_tax)),
     )
-    in_rate = f5.selectbox(
-        "세율 구분",
-        ["10%(일반/잡화)", "8%(식품/의약품)", "혼합(8%+10%)"],
-    )
+        rate_opts = ["10%(일반/잡화)", "8%(식품/의약품)", "혼합(8%+10%)"]
+    ai_rate = draft.get("rate_type", "10%(일반/잡화)")
+    rate_idx = rate_opts.index(ai_rate) if ai_rate in rate_opts else 0
+    in_rate = f5.selectbox("세율 구분", rate_opts, index=rate_idx)
+
 
     if in_total > 0 and (in_tax > in_total * 0.12 or in_tax < in_total * 0.05):
       st.warning(
