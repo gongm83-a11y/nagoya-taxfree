@@ -289,7 +289,7 @@ with tab3:
       "💡 **핵심 요약:** 이제 매장에서 10%를 즉시 깎아주지 않습니다! **정가로 결제 → QR로 환급 수단 등록 → 공항 세관에서 여권 스캔 → 출국 후 계좌/카드로 돌려받는** 사후 환급 방식입니다."
   )
 
-    g1, g2, g3, g4 = st.columns(4)
+  g1, g2, g3, g4 = st.columns(4)
   with g1:
     with st.container(border=True):
       st.markdown("#### 🛍️ 1. 매장 결제")
