@@ -286,80 +286,87 @@ with tab2:
 with tab3:
   st.subheader("🗺️ 한눈에 보는 2026 신(新) 일본 면세 4단계")
   st.info(
-      "💡 **핵심 요약:** 이제 매장에서 10%를 깎아주지 않습니다! **정가로 다 내고 → 공항 세관에서 여권 찍고 → 나중에 돌려받는** 방식입니다."
+      "💡 **핵심 요약:** 이제 매장에서 10%를 즉시 깎아주지 않습니다! **정가로 결제 → QR로 환급 수단 등록 → 공항 세관에서 여권 스캔 → 출국 후 계좌/카드로 돌려받는** 사후 환급 방식입니다."
   )
 
   svg_ns = "http://" + "www." + "w3.org" + "/2000/svg"
   svg_flow = f"""
-  <svg width="100%" height="230" viewBox="0 0 600 230" xmlns="{svg_ns}">
-    <rect x="10" y="15" width="130" height="195" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
-    <text x="75" y="48" font-size="24" text-anchor="middle">🛍️</text>
-    <text x="75" y="78" font-size="14" font-weight="bold" fill="#1E3A8A" text-anchor="middle">1. 매장 쇼핑</text>
-    <text x="75" y="105" font-size="11" fill="#1E40AF" text-anchor="middle">세전 5,000엔↑</text>
-    <text x="75" y="125" font-size="11" fill="#1E40AF" text-anchor="middle">실물 여권 제시</text>
-    <text x="75" y="150" font-size="11" font-weight="bold" fill="#DC2626" text-anchor="middle">세금 포함 정가</text>
-    <text x="75" y="168" font-size="11" font-weight="bold" fill="#DC2626" text-anchor="middle">그대로 결제!</text>
-    <text x="75" y="192" font-size="10" fill="#4B5563" text-anchor="middle">(특수봉투 폐지됨)</text>
+  <svg width="100%" height="245" viewBox="0 0 600 245" xmlns="{svg_ns}">
+    <rect x="10" y="15" width="130" height="215" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <text x="75" y="45" font-size="22" text-anchor="middle">🛍️</text>
+    <text x="75" y="72" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle">1. 매장 결제 &amp; 등록</text>
+    <text x="75" y="96" font-size="10.5" fill="#1E40AF" text-anchor="middle">세전 5,000엔↑ 구매</text>
+    <text x="75" y="114" font-size="10.5" fill="#1E40AF" text-anchor="middle">실물 여권 필수 제시</text>
+    <text x="75" y="136" font-size="10.5" font-weight="bold" fill="#DC2626" text-anchor="middle">세금포함 정가 결제</text>
+    <text x="75" y="158" font-size="10.5" font-weight="bold" fill="#1D4ED8" text-anchor="middle">📲 영수증 QR로</text>
+    <text x="75" y="175" font-size="10.5" font-weight="bold" fill="#1D4ED8" text-anchor="middle">환급 카드/계좌 등록</text>
+    <text x="75" y="200" font-size="9.5" fill="#4B5563" text-anchor="middle">(특수 밀봉봉투 폐지됨)</text>
 
-    <text x="150" y="115" font-size="18" font-weight="bold" fill="#6B7280" text-anchor="middle">➔</text>
+    <text x="150" y="122" font-size="18" font-weight="bold" fill="#6B7280" text-anchor="middle">➔</text>
 
-    <rect x="160" y="15" width="130" height="195" rx="14" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
-    <text x="225" y="48" font-size="24" text-anchor="middle">🧳</text>
-    <text x="225" y="78" font-size="14" font-weight="bold" fill="#991B1B" text-anchor="middle">2. 공항 도착</text>
-    <text x="225" y="105" font-size="11" font-weight="bold" fill="#DC2626" text-anchor="middle">⚠️ 캐리어 부치기</text>
-    <text x="225" y="123" font-size="11" font-weight="bold" fill="#DC2626" text-anchor="middle">반드시 전에!</text>
-    <text x="225" y="148" font-size="11" fill="#7F1D1D" text-anchor="middle">세관 단말기에</text>
-    <text x="225" y="166" font-size="11" fill="#7F1D1D" text-anchor="middle">여권 먼저 스캔</text>
-    <text x="225" y="192" font-size="10" fill="#4B5563" text-anchor="middle">(물건 꺼내둘 것)</text>
+    <rect x="160" y="15" width="130" height="215" rx="14" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+    <text x="225" y="45" font-size="22" text-anchor="middle">🧳</text>
+    <text x="225" y="72" font-size="13" font-weight="bold" fill="#991B1B" text-anchor="middle">2. 공항 세관 스캔</text>
+    <text x="225" y="96" font-size="10.5" font-weight="bold" fill="#DC2626" text-anchor="middle">⚠️ 캐리어 위탁</text>
+    <text x="225" y="113" font-size="10.5" font-weight="bold" fill="#DC2626" text-anchor="middle">반드시 직전에!</text>
+    <text x="225" y="136" font-size="10.5" fill="#7F1D1D" text-anchor="middle">출국장 세관 단말기</text>
+    <text x="225" y="153" font-size="10.5" fill="#7F1D1D" text-anchor="middle">여권 스캔 먼저 실행</text>
+    <text x="225" y="176" font-size="10" fill="#991B1B" text-anchor="middle">(100만엔↑ 고가품은</text>
+    <text x="225" y="191" font-size="10" fill="#991B1B" text-anchor="middle">기내 휴대 후 제시)</text>
 
-    <text x="300" y="115" font-size="18" font-weight="bold" fill="#6B7280" text-anchor="middle">➔</text>
+    <text x="300" y="122" font-size="18" font-weight="bold" fill="#6B7280" text-anchor="middle">➔</text>
 
-    <rect x="310" y="15" width="130" height="195" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
-    <text x="375" y="48" font-size="24" text-anchor="middle">🛂</text>
-    <text x="375" y="78" font-size="14" font-weight="bold" fill="#065F46" text-anchor="middle">3. 세관 판정</text>
-    <text x="375" y="108" font-size="11" font-weight="bold" fill="#059669" text-anchor="middle">🟢 초록불: 통과!</text>
-    <text x="375" y="126" font-size="10" fill="#065F46" text-anchor="middle">바로 짐 부치기</text>
-    <text x="375" y="152" font-size="11" font-weight="bold" fill="#DC2626" text-anchor="middle">🔴 빨간불: 검사</text>
-    <text x="375" y="170" font-size="10" fill="#7F1D1D" text-anchor="middle">직원에게 실물</text>
-    <text x="375" y="186" font-size="10" fill="#7F1D1D" text-anchor="middle">보여준 뒤 통과</text>
+    <rect x="310" y="15" width="130" height="215" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+    <text x="375" y="45" font-size="22" text-anchor="middle">🛂</text>
+    <text x="375" y="72" font-size="13" font-weight="bold" fill="#065F46" text-anchor="middle">3. 세관 반출 판정</text>
+    <text x="375" y="98" font-size="10.5" font-weight="bold" fill="#059669" text-anchor="middle">🟢 초록불: 즉시통과</text>
+    <text x="375" y="115" font-size="10" fill="#065F46" text-anchor="middle">카운터서 짐 부치기</text>
+    <text x="375" y="142" font-size="10.5" font-weight="bold" fill="#DC2626" text-anchor="middle">🔴 빨간불: 실물검사</text>
+    <text x="375" y="159" font-size="10" fill="#7F1D1D" text-anchor="middle">세관 직원에게 물품</text>
+    <text x="375" y="175" font-size="10" fill="#7F1D1D" text-anchor="middle">보여준 뒤 반출 승인</text>
+    <text x="375" y="200" font-size="9.5" fill="#4B5563" text-anchor="middle">(귀금속 유인검사 대상)</text>
 
-    <text x="450" y="115" font-size="18" font-weight="bold" fill="#6B7280" text-anchor="middle">➔</text>
+    <text x="450" y="122" font-size="18" font-weight="bold" fill="#6B7280" text-anchor="middle">➔</text>
 
-    <rect x="460" y="15" width="130" height="195" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
-    <text x="525" y="48" font-size="24" text-anchor="middle">💸</text>
-    <text x="525" y="78" font-size="14" font-weight="bold" fill="#92400E" text-anchor="middle">4. 사후 환급</text>
-    <text x="525" y="108" font-size="11" fill="#78350F" text-anchor="middle">세관 반출 확인 후</text>
-    <text x="525" y="128" font-size="11" fill="#78350F" text-anchor="middle">신용카드 취소 또는</text>
-    <text x="525" y="148" font-size="11" fill="#78350F" text-anchor="middle">지정 계좌/앱으로</text>
-    <text x="525" y="172" font-size="12" font-weight="bold" fill="#B45309" text-anchor="middle">소비세 자동 입금</text>
+    <rect x="460" y="15" width="130" height="215" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+    <text x="525" y="45" font-size="22" text-anchor="middle">💸</text>
+    <text x="525" y="72" font-size="13" font-weight="bold" fill="#92400E" text-anchor="middle">4. 사후 자동 환급</text>
+    <text x="525" y="98" font-size="10.5" fill="#78350F" text-anchor="middle">세관 반출 승인 완료 후</text>
+    <text x="525" y="116" font-size="10.5" fill="#78350F" text-anchor="middle">출국 심사 통과 시</text>
+    <text x="525" y="140" font-size="10.5" font-weight="bold" fill="#B45309" text-anchor="middle">사전 등록한 카드·계좌</text>
+    <text x="525" y="158" font-size="10.5" font-weight="bold" fill="#B45309" text-anchor="middle">소비세 자동 입금</text>
+    <text x="525" y="185" font-size="9.5" fill="#78350F" text-anchor="middle">(카드사별 며칠~수주 소요)</text>
   </svg>
   """
   st.markdown(svg_flow, unsafe_allow_html=True)
 
-  st.markdown("### 🧾 면세 가능 영수증 vs 불가능 영수증 한눈에 구분하기")
+  st.markdown("### 🧾 면세 가능 영수증 vs 불가능 영수증 공식 구분 기준")
 
   col_ok, col_no = st.columns(2)
   with col_ok:
     with st.container(border=True):
       st.markdown("#### ⭕ 환급 가능한 영수증")
       st.markdown("""
-* **영수증 문구:** 상단이나 하단에 **`Tax-Free`**, **`免税`**, **`輸出物品販売場`** 또는 QR/전자면세 등록 안내가 찍혀 있음
-* **금액 조건:** 같은 매장·같은 날 합산 **세전 5,000엔 이상** (세후 약 5,400~5,500엔↑)
-* **품목 구분 폐지:** 2026년 11월부터 **과자(소모품) + 옷(일반물품)을 합산해 5,000엔**만 넘어도 면세 가능!
-* **미개봉 유지:** 출국 전까지 일본 현지에서 뜯거나 먹지 않고 원형 그대로 소지
+* **공식 면세 표기:** 영수증 상·하단에 **`Tax-Free`**, **`免税`**, **`輸出物品販売場`** 문구 또는 환급 등록용 **QR코드/전자면세 안내**가 출력되어 있음
+* **금액 조건:** 같은 매장·같은 날 합산 **세전 5,000엔 이상** (세후 8% 기준 5,400엔↑ / 10% 기준 5,500엔↑)
+* **품목 합산 허용:** 2026년 11월 개정으로 **일반물품(의류·잡화)과 소모품(과자·화장품)을 합산해 세전 5,000엔**만 넘어도 면세 인정 (소모품 50만 엔 상한 및 특수 밀봉 포장 폐지)
+* **원형 유지:** 출국 시 세관 확인 전까지 일본 현지에서 개봉·취식하지 않고 그대로 소지
 """)
 
   with col_no:
     with st.container(border=True):
       st.markdown("#### ❌ 환급 불가능한 영수증")
       st.markdown("""
-* **일반 레스토랑·카페·이자카야 식사비** (현지에서 소비하는 서비스)
-* **교통비(뮤스카이, 지하철, 택시), 호텔 숙박비, 입장권**
-* **여권 미제시 일반 결제 영수증:** 매장 계산대에서 여권을 안 보여주고 일반 줄에서 결제한 경우 (**사후 소급 불가!**)
-* **금액 미달 영수증:** 세후 5,100엔처럼 세금을 빼면 4,636엔이 되어 **세전 5,000엔 미만**인 경우
-* **현지 개봉/취식:** 돈키호테에서 산 과자·음료를 호텔에서 미리 뜯어 먹은 경우 (세관 적발 시 전액 환급 취소)
+* **현지 소비 서비스:** 일반 식당·카페·이자카야 식사비, 호텔 숙박비, 대중교통·택시 요금, 테마파크·수족관 입장권
+* **여권 미제시 일반 결제:** 면세 카운터나 계산대에서 실물 여권을 제시하지 않고 일반 결제한 영수증 (**구매 후 사후 소급 등록 절대 불가**)
+* **세전 금액 미달:** 결제 총액(세후)이 5,200엔이더라도 소비세를 뺀 공급가액이 4,727엔으로 **세전 5,000엔 미만**인 영수증
+* **현지 개봉·사용:** 면세 구매한 과자·음료·화장품을 출국 전 일본에서 뜯어 사용하거나 먹은 경우 (세관 적발 시 전액 환급 거절)
+* **수하물 선(先) 위탁:** 공항 세관 단말기 여권 스캔 전에 항공사 카운터에 캐리어를 먼저 부쳐 실물 확인이 불가능해진 경우
 """)
 
-  st.warning(
-      "🚨 **중부국제공항(센트레아) 출국장 절대 주의사항:** 항공사 카운터에서 **캐리어를 수하물로 먼저 부쳐버리면 세관 실물 검사를 못 받아 환급이 거절**됩니다. 반드시 **공항 세관 여권 스캔(초록불 확인) → 항공사 수하물 위탁** 순서를 지켜주세요!"
+  st.error(
+      "🚨 **중부국제공항(센트레아) 출국장 필수 행동 수칙 3가지**\n"
+      "1. **환급 수단 사전 등록:** 쇼핑 후 영수증의 **QR코드**를 스캔해 환급받을 신용카드·계좌를 공항 도착 전까지 반드시 등록하세요.\n"
+      "2. **세관 스캔 → 수하물 위탁 순서 엄수:** 100ml 초과 액체류(화장품·사케 등)나 일반 쇼핑품은 **항공사에 짐을 부치기 전 세관 단말기에서 여권을 먼저 스캔**한 뒤 캐리어에 넣어 위탁하세요.\n"
+      "3. **고가품(세전 100만 엔 이상) 기내 반입:** 세전 100만 엔 이상 단일 고가품은 위탁 수하물로 부칠 수 없으며, 반드시 **기내에 휴대해 보안검색 통과 후 출국장 세관 카운터에 실물을 직접 제시**해야 합니다."
   )
