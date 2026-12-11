@@ -289,56 +289,43 @@ with tab3:
       "💡 **핵심 요약:** 이제 매장에서 10%를 즉시 깎아주지 않습니다! **정가로 결제 → QR로 환급 수단 등록 → 공항 세관에서 여권 스캔 → 출국 후 계좌/카드로 돌려받는** 사후 환급 방식입니다."
   )
 
-  svg_ns = "http://" + "www." + "w3.org" + "/2000/svg"
-  svg_flow = f"""
-  <svg width="100%" height="245" viewBox="0 0 600 245" xmlns="{svg_ns}">
-    <rect x="10" y="15" width="130" height="215" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
-    <text x="75" y="45" font-size="22" text-anchor="middle">🛍️</text>
-    <text x="75" y="72" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle">1. 매장 결제 &amp; 등록</text>
-    <text x="75" y="96" font-size="10.5" fill="#1E40AF" text-anchor="middle">세전 5,000엔↑ 구매</text>
-    <text x="75" y="114" font-size="10.5" fill="#1E40AF" text-anchor="middle">실물 여권 필수 제시</text>
-    <text x="75" y="136" font-size="10.5" font-weight="bold" fill="#DC2626" text-anchor="middle">세금포함 정가 결제</text>
-    <text x="75" y="158" font-size="10.5" font-weight="bold" fill="#1D4ED8" text-anchor="middle">📲 영수증 QR로</text>
-    <text x="75" y="175" font-size="10.5" font-weight="bold" fill="#1D4ED8" text-anchor="middle">환급 카드/계좌 등록</text>
-    <text x="75" y="200" font-size="9.5" fill="#4B5563" text-anchor="middle">(특수 밀봉봉투 폐지됨)</text>
+    g1, g2, g3, g4 = st.columns(4)
+  with g1:
+    with st.container(border=True):
+      st.markdown("#### 🛍️ 1. 매장 결제")
+      st.markdown(
+          "- 세전 **5,000엔↑** 구매\n"
+          "- **실물 여권** 필수 제시\n"
+          "- **세금포함 정가** 결제\n"
+          "- 📲 **영수증 QR**로 환급 카드/계좌 사전 등록\n"
+          "- *(특수 밀봉봉투 폐지됨)*"
+      )
+  with g2:
+    with st.container(border=True):
+      st.markdown("#### 🧳 2. 공항 스캔")
+      st.markdown(
+          "- ⚠️ **캐리어 위탁 전** 필수!\n"
+          "- 출국장 **세관 단말기**에 여권 먼저 스캔\n"
+          "- 100ml↑ 액체류는 스캔 후 캐리어에 위탁\n"
+          "- **100만엔↑ 고가품**은 기내 휴대 후 제시"
+      )
+  with g3:
+    with st.container(border=True):
+      st.markdown("#### 🛂 3. 세관 판정")
+      st.markdown(
+          "- 🟢 **초록불:** 즉시 통과! 카운터에서 짐 부치기\n"
+          "- 🔴 **빨간불:** 세관 직원에게 실물 물품 보여준 뒤 반출 승인\n"
+          "- *(금·백금 귀금속은 유인 검사 대상)*"
+      )
+  with g4:
+    with st.container(border=True):
+      st.markdown("#### 💸 4. 사후 환급")
+      st.markdown(
+          "- 세관 반출 승인 및 출국 심사 통과 완료 후\n"
+          "- 사전 등록한 **신용카드·계좌**로 소비세 자동 입금\n"
+          "- *(카드사별 며칠~수주 소요)*"
+      )
 
-    <text x="150" y="122" font-size="18" font-weight="bold" fill="#6B7280" text-anchor="middle">➔</text>
-
-    <rect x="160" y="15" width="130" height="215" rx="14" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
-    <text x="225" y="45" font-size="22" text-anchor="middle">🧳</text>
-    <text x="225" y="72" font-size="13" font-weight="bold" fill="#991B1B" text-anchor="middle">2. 공항 세관 스캔</text>
-    <text x="225" y="96" font-size="10.5" font-weight="bold" fill="#DC2626" text-anchor="middle">⚠️ 캐리어 위탁</text>
-    <text x="225" y="113" font-size="10.5" font-weight="bold" fill="#DC2626" text-anchor="middle">반드시 직전에!</text>
-    <text x="225" y="136" font-size="10.5" fill="#7F1D1D" text-anchor="middle">출국장 세관 단말기</text>
-    <text x="225" y="153" font-size="10.5" fill="#7F1D1D" text-anchor="middle">여권 스캔 먼저 실행</text>
-    <text x="225" y="176" font-size="10" fill="#991B1B" text-anchor="middle">(100만엔↑ 고가품은</text>
-    <text x="225" y="191" font-size="10" fill="#991B1B" text-anchor="middle">기내 휴대 후 제시)</text>
-
-    <text x="300" y="122" font-size="18" font-weight="bold" fill="#6B7280" text-anchor="middle">➔</text>
-
-    <rect x="310" y="15" width="130" height="215" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
-    <text x="375" y="45" font-size="22" text-anchor="middle">🛂</text>
-    <text x="375" y="72" font-size="13" font-weight="bold" fill="#065F46" text-anchor="middle">3. 세관 반출 판정</text>
-    <text x="375" y="98" font-size="10.5" font-weight="bold" fill="#059669" text-anchor="middle">🟢 초록불: 즉시통과</text>
-    <text x="375" y="115" font-size="10" fill="#065F46" text-anchor="middle">카운터서 짐 부치기</text>
-    <text x="375" y="142" font-size="10.5" font-weight="bold" fill="#DC2626" text-anchor="middle">🔴 빨간불: 실물검사</text>
-    <text x="375" y="159" font-size="10" fill="#7F1D1D" text-anchor="middle">세관 직원에게 물품</text>
-    <text x="375" y="175" font-size="10" fill="#7F1D1D" text-anchor="middle">보여준 뒤 반출 승인</text>
-    <text x="375" y="200" font-size="9.5" fill="#4B5563" text-anchor="middle">(귀금속 유인검사 대상)</text>
-
-    <text x="450" y="122" font-size="18" font-weight="bold" fill="#6B7280" text-anchor="middle">➔</text>
-
-    <rect x="460" y="15" width="130" height="215" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
-    <text x="525" y="45" font-size="22" text-anchor="middle">💸</text>
-    <text x="525" y="72" font-size="13" font-weight="bold" fill="#92400E" text-anchor="middle">4. 사후 자동 환급</text>
-    <text x="525" y="98" font-size="10.5" fill="#78350F" text-anchor="middle">세관 반출 승인 완료 후</text>
-    <text x="525" y="116" font-size="10.5" fill="#78350F" text-anchor="middle">출국 심사 통과 시</text>
-    <text x="525" y="140" font-size="10.5" font-weight="bold" fill="#B45309" text-anchor="middle">사전 등록한 카드·계좌</text>
-    <text x="525" y="158" font-size="10.5" font-weight="bold" fill="#B45309" text-anchor="middle">소비세 자동 입금</text>
-    <text x="525" y="185" font-size="9.5" fill="#78350F" text-anchor="middle">(카드사별 며칠~수주 소요)</text>
-  </svg>
-  """
-  st.markdown(svg_flow, unsafe_allow_html=True)
 
   st.markdown("### 🧾 면세 가능 영수증 vs 불가능 영수증 공식 구분 기준")
 
