@@ -43,7 +43,7 @@ def analyze_receipt_with_gemini(image_file):
         }
         """
     response = client.models.generate_content(
-        model="gemini-2.5-flash", contents=[img, prompt]
+        model="gemini-3.5-flash-lite", contents=[img, prompt]
     )
     raw_text = response.text.strip()
     match = re.search(r"\{.*\}", raw_text, re.DOTALL)
